@@ -53,8 +53,8 @@ export class EventScene extends Phaser.Scene {
       align: 'center',
     }).setOrigin(0.5);
 
-    // 選択肢ボタン
-    if (this.event.choices) {
+    // 選択肢ボタン or 自動効果処理
+    if (this.event.choices && this.event.choices.length > 0) {
       this.event.choices.forEach((choice, i) => {
         this.createChoiceButton(
           GAME_WIDTH / 2,
@@ -63,7 +63,49 @@ export class EventScene extends Phaser.Scene {
           i
         );
       });
+    } else if (this.event.autoEffect) {
+      // autoEffect: 効果を適用して結果メッセージを表示
+      const eventSystem = new EventSystem();
+      eventSystem.applyEffect(this.player, this.event.autoEffect);
+
+      this.add.text(GAME_WIDTH / 2, GAME_HEIGHT * 0.45, this.event.autoEffect.message, {
+        fontFamily: '"M PLUS Rounded 1c", sans-serif',
+        fontSize: '18px',
+        color: '#44FF44',
+        wordWrap: { width: GAME_WIDTH * 0.8 },
+        lineSpacing: 10,
+        align: 'center',
+      }).setOrigin(0.5);
+
+      // 「つづく」ボタン
+      this.createContinueButton(GAME_WIDTH / 2, GAME_HEIGHT * 0.65);
+    } else {
+      // choices も autoEffect もない場合のフォールバック
+      this.createContinueButton(GAME_WIDTH / 2, GAME_HEIGHT * 0.45);
     }
+  }
+
+  private createContinueButton(x: number, y: number): void {
+    const w = GAME_WIDTH * 0.5;
+    const h = 60;
+    const bg = this.add.graphics();
+    bg.fillStyle(COLORS.CMD_BG, 0.9);
+    bg.fillRoundedRect(x - w / 2, y - h / 2, w, h, 10);
+    bg.lineStyle(2, COLORS.ACCENT, 0.8);
+    bg.strokeRoundedRect(x - w / 2, y - h / 2, w, h, 10);
+
+    this.add.text(x, y, 'つづく', {
+      fontFamily: '"M PLUS Rounded 1c", sans-serif',
+      fontSize: '22px',
+      color: '#FFD700',
+      fontStyle: 'bold',
+    }).setOrigin(0.5);
+
+    this.add.rectangle(x, y, w, h, 0x000000, 0).setInteractive()
+      .on('pointerdown', () => {
+        AudioGenerator.playSelectSound();
+        this.scene.start('RisshiScene', { player: this.player });
+      });
   }
 
   private createChoiceButton(x: number, y: number, choice: EventChoice, _index: number): void {
