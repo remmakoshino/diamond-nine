@@ -1,0 +1,22 @@
+{
+  "name": "diamond-nine",
+  "version": "1.0.0",
+  "description": "熱闘！ダイヤモンドナイン - HTML5ブラウザ野球ゲーム",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["baseball", "game", "phaser", "html5"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "phaser": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8"
+  }
+}
