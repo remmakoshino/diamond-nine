@@ -168,6 +168,10 @@ export class TitleScene extends Phaser.Scene {
         // v2互換チェック
         if (data.player && !data.player.sense) data.player.sense = 'none';
         if (data.player && !data.player.matchHistory) data.player.matchHistory = [];
+        if (data.player && data.player.injuredTurns == null) data.player.injuredTurns = 0;
+        if (data.injuredTurns != null && data.player) {
+          data.player.injuredTurns = data.injuredTurns;
+        }
         this.stopBGMIfPlaying();
         this.scene.start('RisshiScene', { saveData: data });
       } catch {

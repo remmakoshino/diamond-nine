@@ -29,16 +29,24 @@ export interface ScheduleEvent {
   label: string;
 }
 
+function randomBetween(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 export class RisshiManager {
   player: PlayerData;
-  injuredTurns: number = 0;
   private eventSystem: EventSystem;
   /** 試合戦績 */
   matchWins: number = 0;
   matchLosses: number = 0;
 
+  get injuredTurns(): number { return this.player.injuredTurns; }
+  set injuredTurns(v: number) { this.player.injuredTurns = v; }
+
   constructor(player: PlayerData) {
     this.player = player;
+    // v1 セーブ互換
+    if (this.player.injuredTurns == null) this.player.injuredTurns = 0;
     this.eventSystem = new EventSystem();
   }
 
@@ -115,7 +123,7 @@ export class RisshiManager {
       if (Math.random() < injuryChance) {
         result.injured = true;
         const severe = action === 'specialTraining' && Math.random() < 0.3;
-        result.injuryTurns = severe ? Phaser.Math.Between(5, 10) : Phaser.Math.Between(1, 3);
+        result.injuryTurns = severe ? randomBetween(5, 10) : randomBetween(1, 3);
         this.injuredTurns = result.injuryTurns;
         if (severe) this.decreaseRandomStat();
       }

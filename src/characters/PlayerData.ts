@@ -84,6 +84,9 @@ export interface PlayerData {
   // センス
   sense: SenseType;
 
+  // 故障
+  injuredTurns: number;
+
   // 試合履歴
   matchHistory: MatchHistoryEntry[];
 
@@ -125,6 +128,7 @@ export function createDefaultPitcher(name: string): PlayerData {
     scoutRating: 0,
     relationships: [],
     sense: 'none',
+    injuredTurns: 0,
     matchHistory: [],
     hairColor: '#333333',
     eyeType: 0,
@@ -158,6 +162,7 @@ export function createDefaultBatter(name: string): PlayerData {
     scoutRating: 0,
     relationships: [],
     sense: 'none',
+    injuredTurns: 0,
     matchHistory: [],
     hairColor: '#333333',
     eyeType: 0,
